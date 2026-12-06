@@ -376,13 +376,39 @@
       var(--draw-delay, 0ms);
   }
 
+  .flower-field [data-plant] {
+    translate: 0 calc(var(--field-shift, 0) * var(--depth-factor, 1) * 1px);
+  }
+
+  .flower-field [data-depth='back'] {
+    --depth-factor: 1;
+  }
+
+  .flower-field [data-depth='mid'] {
+    --depth-factor: 0.55;
+  }
+
+  .flower-field [data-depth='front'] {
+    --depth-factor: 0.2;
+  }
+
   .flower-sway {
+    scale: 1 var(--var-height, 1);
     transform-box: fill-box;
     transform-origin: 50% 100%;
   }
 
+  .flower-lean {
+    transform: rotate(var(--lean, 0deg));
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   .flower-svg .bloom {
     color: var(--flower-rose);
+    rotate: var(--var-twist, 0deg);
+    scale: var(--var-bloom, 1);
     transform-box: fill-box;
     transform-origin: center;
     opacity: 1;
@@ -412,6 +438,30 @@
     animation-play-state: running;
   }
 
+  .field-moth {
+    position: absolute;
+    left: 0;
+    bottom: 42%;
+    width: 26px;
+    height: 19px;
+    color: var(--flower-gold);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: moth-flight 26s linear 6s infinite;
+    animation-play-state: paused;
+  }
+
+  .flower-field[data-state='grown'][data-inview='true'] .field-moth {
+    animation-play-state: running;
+  }
+
+  .moth-wing {
+    transform-box: view-box;
+    transform-origin: 14px 9px;
+    animation: moth-flutter 240ms ease-in-out infinite alternate;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .flower-field .draw,
     .flower-field[data-state='armed'] .draw {
@@ -429,6 +479,10 @@
     .flower-field .flower-sway,
     .flower-field[data-state='grown'] .flower-sway {
       animation: none;
+    }
+
+    .field-moth {
+      display: none;
     }
   }
 }
@@ -456,6 +510,66 @@
 
   70% {
     transform: rotate(calc(var(--sway-amount, 0.8deg) * -1));
+  }
+}
+
+@keyframes moth-flight {
+  0% {
+    transform: translate(-30px, 0) rotate(-10deg);
+    opacity: 0;
+  }
+
+  2% {
+    opacity: 0.85;
+  }
+
+  18% {
+    transform: translate(24vw, -22px) rotate(7deg);
+  }
+
+  34% {
+    transform: translate(44vw, -44px) rotate(-5deg);
+    opacity: 0.85;
+  }
+
+  44% {
+    transform: translate(51vw, -38px) rotate(0deg);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: translate(52vw, -35px) rotate(2deg);
+    opacity: 0.9;
+  }
+
+  58% {
+    transform: translate(56vw, -32px) rotate(-3deg);
+    opacity: 0.85;
+  }
+
+  74% {
+    transform: translate(74vw, -14px) rotate(6deg);
+  }
+
+  88% {
+    transform: translate(92vw, -20px) rotate(-6deg);
+    opacity: 0.7;
+  }
+
+  96%,
+  100% {
+    transform: translate(calc(100vw + 30px), -10px) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes moth-flutter {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0.45);
   }
 }
 

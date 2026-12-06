@@ -20,65 +20,63 @@ type Plant = {
   tone: Tone;
   delay: number;
   sway: number;
-  swayDuration: number;
-  swayDelay: number;
 };
 
 const desktopPlants: Plant[] = [
-  { kind: 'grass', x: 22, scale: 0.95, tone: 'back', delay: 14, sway: 1.4, swayDuration: 9.5, swayDelay: 1.2 },
-  { kind: 'bud', x: 92, scale: 0.95, tone: 'mid', delay: 58, sway: 0.8, swayDuration: 11.5, swayDelay: 2.3 },
-  { kind: 'allium', x: 148, scale: 0.9, tone: 'back', delay: 93, sway: 0.9, swayDuration: 13.5, swayDelay: 0.6 },
-  { kind: 'cosmos', x: 200, scale: 0.8, tone: 'back', delay: 125, sway: 1.1, swayDuration: 12.5, swayDelay: 3.1 },
-  { kind: 'aster', x: 275, scale: 1, tone: 'front', delay: 172, sway: 0.8, swayDuration: 12, swayDelay: 1.7 },
-  { kind: 'daisy', x: 340, scale: 0.9, tone: 'mid', delay: 213, sway: 1, swayDuration: 13.5, swayDelay: 2.8 },
-  { kind: 'grass', x: 392, scale: 0.75, tone: 'back', delay: 245, sway: 1.3, swayDuration: 10, swayDelay: 0.9 },
-  { kind: 'spray', x: 454, scale: 0.9, tone: 'mid', delay: 284, sway: 0.9, swayDuration: 11.5, swayDelay: 3.4 },
-  { kind: 'poppy', x: 520, scale: 0.95, tone: 'front', delay: 325, sway: 0.7, swayDuration: 14.5, swayDelay: 1.9 },
-  { kind: 'cosmos', x: 615, scale: 0.86, tone: 'mid', delay: 384, sway: 1, swayDuration: 12.5, swayDelay: 0.7 },
-  { kind: 'bud', x: 672, scale: 0.82, tone: 'back', delay: 420, sway: 0.9, swayDuration: 10.5, swayDelay: 3.7 },
-  { kind: 'daisy', x: 737, scale: 0.98, tone: 'front', delay: 461, sway: 0.8, swayDuration: 13.5, swayDelay: 2.5 },
-  { kind: 'allium', x: 802, scale: 0.82, tone: 'back', delay: 501, sway: 0.8, swayDuration: 14, swayDelay: 1.1 },
-  { kind: 'spray', x: 848, scale: 0.78, tone: 'back', delay: 530, sway: 1.1, swayDuration: 11, swayDelay: 3.9 },
-  { kind: 'poppy', x: 912, scale: 0.92, tone: 'front', delay: 570, sway: 0.7, swayDuration: 15, swayDelay: 2.1 },
-  { kind: 'grass', x: 962, scale: 0.72, tone: 'back', delay: 601, sway: 1.4, swayDuration: 9, swayDelay: 0.5 },
-  { kind: 'aster', x: 1050, scale: 0.88, tone: 'back', delay: 656, sway: 1, swayDuration: 12.5, swayDelay: 3.2 },
-  { kind: 'allium', x: 1112, scale: 0.95, tone: 'mid', delay: 695, sway: 0.9, swayDuration: 13, swayDelay: 1.4 },
-  { kind: 'bud', x: 1175, scale: 0.86, tone: 'mid', delay: 734, sway: 0.8, swayDuration: 11, swayDelay: 3.5 },
-  { kind: 'grass', x: 1228, scale: 0.8, tone: 'back', delay: 768, sway: 1.2, swayDuration: 10, swayDelay: 0.8 },
-  { kind: 'cosmos', x: 1290, scale: 0.88, tone: 'front', delay: 806, sway: 0.9, swayDuration: 13.5, swayDelay: 2.9 },
-  { kind: 'poppy', x: 1352, scale: 0.85, tone: 'mid', delay: 845, sway: 0.7, swayDuration: 14, swayDelay: 1.6 },
-  { kind: 'grass', x: 1410, scale: 0.9, tone: 'back', delay: 881, sway: 1.5, swayDuration: 8.5, swayDelay: 3.8 },
+  { kind: 'grass', x: 22, scale: 0.95, tone: 'back', delay: 14, sway: 1.4 },
+  { kind: 'bud', x: 92, scale: 0.95, tone: 'mid', delay: 58, sway: 0.8 },
+  { kind: 'allium', x: 148, scale: 0.9, tone: 'back', delay: 93, sway: 0.9 },
+  { kind: 'cosmos', x: 200, scale: 0.8, tone: 'back', delay: 125, sway: 1.1 },
+  { kind: 'aster', x: 275, scale: 1, tone: 'front', delay: 172, sway: 0.8 },
+  { kind: 'daisy', x: 340, scale: 0.9, tone: 'mid', delay: 213, sway: 1 },
+  { kind: 'grass', x: 392, scale: 0.75, tone: 'back', delay: 245, sway: 1.3 },
+  { kind: 'spray', x: 454, scale: 0.9, tone: 'mid', delay: 284, sway: 0.9 },
+  { kind: 'poppy', x: 520, scale: 0.95, tone: 'front', delay: 325, sway: 0.7 },
+  { kind: 'cosmos', x: 615, scale: 0.86, tone: 'mid', delay: 384, sway: 1 },
+  { kind: 'bud', x: 672, scale: 0.82, tone: 'back', delay: 420, sway: 0.9 },
+  { kind: 'daisy', x: 737, scale: 0.98, tone: 'front', delay: 461, sway: 0.8 },
+  { kind: 'allium', x: 802, scale: 0.82, tone: 'back', delay: 501, sway: 0.8 },
+  { kind: 'spray', x: 848, scale: 0.78, tone: 'back', delay: 530, sway: 1.1 },
+  { kind: 'poppy', x: 912, scale: 0.92, tone: 'front', delay: 570, sway: 0.7 },
+  { kind: 'grass', x: 962, scale: 0.72, tone: 'back', delay: 601, sway: 1.4 },
+  { kind: 'aster', x: 1050, scale: 0.88, tone: 'back', delay: 656, sway: 1 },
+  { kind: 'allium', x: 1112, scale: 0.95, tone: 'mid', delay: 695, sway: 0.9 },
+  { kind: 'bud', x: 1175, scale: 0.86, tone: 'mid', delay: 734, sway: 0.8 },
+  { kind: 'grass', x: 1228, scale: 0.8, tone: 'back', delay: 768, sway: 1.2 },
+  { kind: 'cosmos', x: 1290, scale: 0.88, tone: 'front', delay: 806, sway: 0.9 },
+  { kind: 'poppy', x: 1352, scale: 0.85, tone: 'mid', delay: 845, sway: 0.7 },
+  { kind: 'grass', x: 1410, scale: 0.9, tone: 'back', delay: 881, sway: 1.5 },
 ];
 
 const mobilePlants: Plant[] = [
-  { kind: 'grass', x: 120, scale: 0.65, tone: 'back', delay: 92, sway: 1.3, swayDuration: 9.5, swayDelay: 1.4 },
-  { kind: 'cosmos', x: 185, scale: 0.72, tone: 'back', delay: 142, sway: 1, swayDuration: 12.5, swayDelay: 0.7 },
-  { kind: 'grass', x: 275, scale: 0.8, tone: 'back', delay: 212, sway: 1.4, swayDuration: 9, swayDelay: 0.4 },
-  { kind: 'bud', x: 322, scale: 0.82, tone: 'mid', delay: 248, sway: 0.8, swayDuration: 11, swayDelay: 3.1 },
-  { kind: 'allium', x: 372, scale: 0.8, tone: 'back', delay: 286, sway: 0.9, swayDuration: 13, swayDelay: 1.8 },
-  { kind: 'cosmos', x: 420, scale: 0.8, tone: 'mid', delay: 323, sway: 1, swayDuration: 12, swayDelay: 2.9 },
-  { kind: 'aster', x: 470, scale: 0.9, tone: 'front', delay: 362, sway: 0.8, swayDuration: 12.5, swayDelay: 1.2 },
-  { kind: 'daisy', x: 522, scale: 0.85, tone: 'mid', delay: 402, sway: 0.9, swayDuration: 13.5, swayDelay: 2.4 },
-  { kind: 'grass', x: 568, scale: 0.68, tone: 'back', delay: 437, sway: 1.3, swayDuration: 10, swayDelay: 3.6 },
-  { kind: 'spray', x: 612, scale: 0.8, tone: 'mid', delay: 471, sway: 0.9, swayDuration: 11.5, swayDelay: 0.9 },
-  { kind: 'poppy', x: 660, scale: 0.85, tone: 'front', delay: 508, sway: 0.7, swayDuration: 14, swayDelay: 2.2 },
-  { kind: 'bud', x: 710, scale: 0.78, tone: 'back', delay: 546, sway: 0.9, swayDuration: 10.5, swayDelay: 3.8 },
-  { kind: 'allium', x: 748, scale: 0.72, tone: 'back', delay: 583, sway: 0.8, swayDuration: 14, swayDelay: 1.5 },
-  { kind: 'cosmos', x: 810, scale: 0.74, tone: 'mid', delay: 623, sway: 1.1, swayDuration: 12, swayDelay: 3.3 },
-  { kind: 'grass', x: 900, scale: 0.7, tone: 'back', delay: 692, sway: 1.4, swayDuration: 9.5, swayDelay: 0.6 },
-  { kind: 'cosmos', x: 960, scale: 0.7, tone: 'back', delay: 738, sway: 1, swayDuration: 13, swayDelay: 2.7 },
-  { kind: 'allium', x: 1010, scale: 0.62, tone: 'back', delay: 777, sway: 0.9, swayDuration: 14.5, swayDelay: 1.9 },
+  { kind: 'grass', x: 120, scale: 0.65, tone: 'back', delay: 92, sway: 1.3 },
+  { kind: 'cosmos', x: 185, scale: 0.72, tone: 'back', delay: 142, sway: 1 },
+  { kind: 'grass', x: 275, scale: 0.8, tone: 'back', delay: 212, sway: 1.4 },
+  { kind: 'bud', x: 322, scale: 0.82, tone: 'mid', delay: 248, sway: 0.8 },
+  { kind: 'allium', x: 372, scale: 0.8, tone: 'back', delay: 286, sway: 0.9 },
+  { kind: 'cosmos', x: 420, scale: 0.8, tone: 'mid', delay: 323, sway: 1 },
+  { kind: 'aster', x: 470, scale: 0.9, tone: 'front', delay: 362, sway: 0.8 },
+  { kind: 'daisy', x: 522, scale: 0.85, tone: 'mid', delay: 402, sway: 0.9 },
+  { kind: 'grass', x: 568, scale: 0.68, tone: 'back', delay: 437, sway: 1.3 },
+  { kind: 'spray', x: 612, scale: 0.8, tone: 'mid', delay: 471, sway: 0.9 },
+  { kind: 'poppy', x: 660, scale: 0.85, tone: 'front', delay: 508, sway: 0.7 },
+  { kind: 'bud', x: 710, scale: 0.78, tone: 'back', delay: 546, sway: 0.9 },
+  { kind: 'allium', x: 748, scale: 0.72, tone: 'back', delay: 583, sway: 0.8 },
+  { kind: 'cosmos', x: 810, scale: 0.74, tone: 'mid', delay: 623, sway: 1.1 },
+  { kind: 'grass', x: 900, scale: 0.7, tone: 'back', delay: 692, sway: 1.4 },
+  { kind: 'cosmos', x: 960, scale: 0.7, tone: 'back', delay: 738, sway: 1 },
+  { kind: 'allium', x: 1010, scale: 0.62, tone: 'back', delay: 777, sway: 0.9 },
 ];
 
 const widePlants: Plant[] = [
-  { kind: 'grass', x: 30, scale: 0.95, tone: 'back', delay: 10, sway: 1.4, swayDuration: 9.5, swayDelay: 1.2 },
-  { kind: 'cosmos', x: 100, scale: 0.8, tone: 'back', delay: 45, sway: 1.1, swayDuration: 12.5, swayDelay: 3.1 },
-  { kind: 'bud', x: 172, scale: 0.9, tone: 'mid', delay: 80, sway: 0.8, swayDuration: 11.5, swayDelay: 2.3 },
+  { kind: 'grass', x: 30, scale: 0.95, tone: 'back', delay: 10, sway: 1.4 },
+  { kind: 'cosmos', x: 100, scale: 0.8, tone: 'back', delay: 45, sway: 1.1 },
+  { kind: 'bud', x: 172, scale: 0.9, tone: 'mid', delay: 80, sway: 0.8 },
   ...desktopPlants.map((plant) => ({ ...plant, x: plant.x + 240 })),
-  { kind: 'spray', x: 1720, scale: 0.85, tone: 'mid', delay: 950, sway: 0.9, swayDuration: 11.5, swayDelay: 3.4 },
-  { kind: 'daisy', x: 1790, scale: 0.9, tone: 'front', delay: 985, sway: 0.8, swayDuration: 13.5, swayDelay: 2.8 },
-  { kind: 'cosmos', x: 1860, scale: 0.75, tone: 'back', delay: 1020, sway: 1, swayDuration: 12.5, swayDelay: 0.7 },
-  { kind: 'grass', x: 1905, scale: 0.9, tone: 'back', delay: 1050, sway: 1.5, swayDuration: 8.5, swayDelay: 3.8 },
+  { kind: 'spray', x: 1720, scale: 0.85, tone: 'mid', delay: 950, sway: 0.9 },
+  { kind: 'daisy', x: 1790, scale: 0.9, tone: 'front', delay: 985, sway: 0.8 },
+  { kind: 'cosmos', x: 1860, scale: 0.75, tone: 'back', delay: 1020, sway: 1 },
+  { kind: 'grass', x: 1905, scale: 0.9, tone: 'back', delay: 1050, sway: 1.5 },
 ];
 
 const toneClass: Record<Tone, string> = {
@@ -381,6 +379,7 @@ function FieldSvg({
   const ordered = [...plants].sort(
     (a, b) => toneOrder[a.tone] - toneOrder[b.tone],
   );
+  const viewWidth = Number(viewBox.split(' ')[2]) || 1920;
 
   return (
     <svg
@@ -394,12 +393,14 @@ function FieldSvg({
       strokeLinejoin="round"
     >
       {ordered.map((plant) => {
+        const duration = 9.5 + ((plant.x * 0.13) % 1.2);
+        const phase = -((plant.x / viewWidth) * duration);
         const style: FlowerVars = {
           '--draw-delay': `${plant.delay}ms`,
           '--bloom-delay': `${plant.delay + 460}ms`,
           '--sway-amount': `${plant.sway}deg`,
-          '--sway-duration': `${plant.swayDuration}s`,
-          '--sway-delay': `${plant.swayDelay}s`,
+          '--sway-duration': `${duration.toFixed(2)}s`,
+          '--sway-delay': `${phase.toFixed(2)}s`,
         };
         const lean = (Math.sin(plant.x * 0.019) * 1.6).toFixed(2);
 
@@ -409,10 +410,15 @@ function FieldSvg({
             transform={`translate(${plant.x} 240) rotate(${lean}) scale(${plant.scale})`}
             className={toneClass[plant.tone]}
             data-kind={plant.kind}
+            data-plant=""
+            data-x={plant.x}
+            data-depth={plant.tone}
             style={style}
           >
             <g className="flower-sway">
-              <FlowerShape kind={plant.kind} />
+              <g className="flower-lean">
+                <FlowerShape kind={plant.kind} />
+              </g>
             </g>
           </g>
         );
@@ -429,6 +435,25 @@ export default function FlowerField() {
     if (!field) return;
 
     field.dataset.inview = 'false';
+
+    // Each visit gets a subtly different garden: height, bloom twist and size.
+    let seed = (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0;
+    const random = () => {
+      seed = (seed + 0x6d2b79f5) >>> 0;
+      let value = seed;
+      value = Math.imul(value ^ (value >>> 15), value | 1);
+      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+    };
+
+    for (const group of field.querySelectorAll<SVGGElement>('[data-plant]')) {
+      group.style.setProperty('--var-height', (0.93 + random() * 0.12).toFixed(3));
+      group.style.setProperty(
+        '--var-twist',
+        `${((random() * 2 - 1) * 9).toFixed(2)}deg`,
+      );
+      group.style.setProperty('--var-bloom', (0.86 + random() * 0.18).toFixed(3));
+    }
 
     if (
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
@@ -451,6 +476,8 @@ export default function FlowerField() {
     }
 
     let frame = 0;
+    let leanFrame = 0;
+    let pointerX = 0;
 
     const updatePresence = () => {
       frame = 0;
@@ -463,12 +490,52 @@ export default function FlowerField() {
       const t = Math.min(1, Math.max(0, (visibility - 0.1) / 0.85));
       const presence = t * t * (3 - 2 * t);
       field.style.setProperty('--field-presence', presence.toFixed(3));
+      field.style.setProperty('--field-shift', ((1 - presence) * 18).toFixed(2));
     };
 
     const schedulePresence = () => {
       if (frame) return;
       frame = requestAnimationFrame(updatePresence);
     };
+
+    const visibleSvg = () =>
+      Array.from(field.querySelectorAll('svg')).find(
+        (svg) => !svg.classList.contains('field-moth') && svg.getBoundingClientRect().width > 0,
+      );
+
+    const updateLean = () => {
+      leanFrame = 0;
+      const svg = visibleSvg();
+      if (!svg) return;
+      const bounds = svg.getBoundingClientRect();
+      const scale = bounds.width / (svg.viewBox.baseVal.width || 1);
+
+      for (const group of svg.querySelectorAll<SVGGElement>('[data-plant]')) {
+        const plantX = bounds.left + Number(group.dataset.x) * scale;
+        const dx = Math.max(-1, Math.min(1, (pointerX - plantX) / 180));
+        group.style.setProperty('--lean', `${(-dx * 1.7).toFixed(2)}deg`);
+      }
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      pointerX = event.clientX;
+      if (!leanFrame) leanFrame = requestAnimationFrame(updateLean);
+    };
+
+    const resetLean = () => {
+      for (const group of field.querySelectorAll<SVGGElement>('[data-plant]')) {
+        group.style.setProperty('--lean', '0deg');
+      }
+    };
+
+    const hasFinePointer = window.matchMedia(
+      '(hover: hover) and (pointer: fine)',
+    ).matches;
+
+    if (hasFinePointer) {
+      field.addEventListener('pointermove', onPointerMove, { passive: true });
+      field.addEventListener('pointerleave', resetLean);
+    }
 
     updatePresence();
     window.addEventListener('scroll', schedulePresence, { passive: true });
@@ -488,7 +555,12 @@ export default function FlowerField() {
       observer.disconnect();
       window.removeEventListener('scroll', schedulePresence);
       window.removeEventListener('resize', schedulePresence);
+      if (hasFinePointer) {
+        field.removeEventListener('pointermove', onPointerMove);
+        field.removeEventListener('pointerleave', resetLean);
+      }
       if (frame) cancelAnimationFrame(frame);
+      if (leanFrame) cancelAnimationFrame(leanFrame);
     };
   }, []);
 
@@ -510,6 +582,25 @@ export default function FlowerField() {
         viewBox="0 0 1920 240"
         className="hidden md:block"
       />
+      <svg
+        className="field-moth"
+        viewBox="0 0 28 20"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <g className="moth-wings">
+          <path className="moth-wing" d="M14 9 C10 1 2 0 1 5 C0 10 8 13 14 10 Z" />
+          <path className="moth-wing" d="M14 9 C18 1 26 0 27 5 C28 10 20 13 14 10 Z" />
+          <path className="moth-wing" d="M14 11 C10 16 4 19 4 15 C4 12 9 11 14 12 Z" />
+          <path className="moth-wing" d="M14 11 C18 16 24 19 24 15 C24 12 19 11 14 12 Z" />
+        </g>
+        <path d="M14 8 L14 15" />
+        <path d="M14 8 C12 5 10 4 9 3" />
+        <path d="M14 8 C16 5 18 4 19 3" />
+      </svg>
     </div>
   );
 }
