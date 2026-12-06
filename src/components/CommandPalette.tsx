@@ -21,6 +21,14 @@ type CommandItem = {
 };
 
 export const COMMAND_PALETTE_OPEN_EVENT = 'command-palette:open';
+export const COMMAND_PALETTE_STATE_EVENT = 'command-palette:state';
+
+function announcePalette(open: boolean) {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(
+    new CustomEvent(COMMAND_PALETTE_STATE_EVENT, { detail: { open } }),
+  );
+}
 
 const BASE_COMMANDS: CommandItem[] = [
   {
@@ -117,6 +125,7 @@ export default function CommandPalette() {
   const [copied, setCopied] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const closeTimerRef = useRef(0);
@@ -125,6 +134,7 @@ export default function CommandPalette() {
 
   const close = useCallback((onClosed?: () => void) => {
     setVisible(false);
+    announcePalette(false);
     if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     closeTimerRef.current = window.setTimeout(
@@ -143,10 +153,14 @@ export default function CommandPalette() {
       closeTimerRef.current = 0;
     }
     lastFocusedRef.current =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      document.activeElement instanceof HTMLElement &&
+      document.activeElement !== document.body
+        ? document.activeElement
+        : document.querySelector<HTMLElement>('[aria-label="Open command menu"]');
     setQuery('');
     setActiveIndex(0);
     setMounted(true);
+    announcePalette(true);
     window.requestAnimationFrame(() => {
       setVisible(true);
       inputRef.current?.focus();
@@ -311,6 +325,32 @@ export default function CommandPalette() {
     }
   };
 
+  const onDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Tab') return;
+
+    const panel = panelRef.current;
+    if (!panel) return;
+
+    const focusable = Array.from(
+      panel.querySelectorAll<HTMLElement>(
+        'input, button, [href], [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((element) => !element.hasAttribute('disabled') && element.getClientRects().length > 0);
+
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   if (!mounted) return null;
 
   return (
@@ -318,6 +358,7 @@ export default function CommandPalette() {
       role="dialog"
       aria-modal="true"
       aria-label="Command menu"
+      onKeyDown={onDialogKeyDown}
       className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[14vh]"
     >
       <div
@@ -329,6 +370,7 @@ export default function CommandPalette() {
       />
 
       <div
+        ref={panelRef}
         data-command-palette
         className={`palette-panel relative z-10 w-full max-w-[460px] border border-ink bg-canvas shadow-[0_18px_48px_rgba(17,17,17,0.12)] ${
           visible

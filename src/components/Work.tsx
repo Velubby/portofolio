@@ -52,7 +52,12 @@ export default function Work() {
               <p className="mt-1 max-w-[60ch] text-sm leading-relaxed text-muted text-pretty">
                 {project.description}
               </p>
-              <p className="label mt-2">{project.tech.join(' · ')}</p>
+              <div className="mt-2 flex items-baseline justify-between gap-4">
+                <p className="label">{project.tech.join(' · ')}</p>
+                {project.year !== undefined && (
+                  <span className="label tabular-nums">{project.year}</span>
+                )}
+              </div>
             </ScrollReveal>
           ))}
         </ul>

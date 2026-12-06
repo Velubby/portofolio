@@ -1,3 +1,4 @@
+import CopyEmail from '@/components/CopyEmail';
 import ScrollReveal from '@/components/ScrollReveal';
 import SectionHeader from '@/components/SectionHeader';
 import { profile } from '@/data/profile';
@@ -36,6 +37,7 @@ export default function Contact() {
           <a href={`mailto:${profile.email}`} className="label link">
             email <span aria-hidden="true">↗</span>
           </a>
+          <CopyEmail />
         </ScrollReveal>
       </div>
     </section>

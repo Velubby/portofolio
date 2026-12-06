@@ -3,8 +3,8 @@ import "./globals.css";
 import AmbientSignals from "@/components/AmbientSignals";
 import CommandPalette from "@/components/CommandPalette";
 import ViewTransitions from "@/components/ViewTransitions";
-
-const siteUrl = "https://portofolio-velubbys-projects.vercel.app";
+import { profile } from "@/data/profile";
+import { siteUrl } from "@/lib/site";
 
 export const viewport: Viewport = {
   themeColor: "#fafafa",
@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "velubby — enthusiast",
   description: "I build things and publish the source. Repositories, stack, and contact.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "velubby — enthusiast",
     description: "I build things and publish the source.",
@@ -44,6 +47,20 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col bg-canvas text-ink antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "velubby",
+              alternateName: "Velubby",
+              url: siteUrl,
+              description: "I build things and publish the source.",
+              sameAs: [profile.githubUrl, profile.linkedinUrl],
+            }),
+          }}
+        />
         <noscript>
           <style>{`
             .reveal-pending { opacity: 1 !important; transform: none !important; }

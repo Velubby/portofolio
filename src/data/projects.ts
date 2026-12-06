@@ -3,6 +3,7 @@ export interface Project {
   title: string;
   description: string;
   tech: string[];
+  year?: number;
   githubUrl: string;
   demoUrl?: string;
 }
@@ -13,6 +14,7 @@ export const projects: Project[] = [
     title: 'Toko Kita',
     description: 'Inventory management app for small shops.',
     tech: ['Flutter', 'Dart', 'Firebase'],
+    year: 2024,
     githubUrl: 'https://github.com/Velubby/tokokita_app',
   },
   {
@@ -20,6 +22,7 @@ export const projects: Project[] = [
     title: 'oiya',
     description: 'Private offline app for notes, photos, and places.',
     tech: ['Flutter', 'Dart', 'Hive'],
+    year: 2026,
     githubUrl: 'https://github.com/Velubby/oiya',
   },
   {
@@ -27,6 +30,7 @@ export const projects: Project[] = [
     title: 'Belutique',
     description: 'E-commerce storefront for a grilled-eel shop.',
     tech: ['PHP', 'MySQL', 'JavaScript'],
+    year: 2025,
     githubUrl: 'https://github.com/Velubby/belutique',
     demoUrl: 'https://velubby.github.io/belutique/',
   },
@@ -35,6 +39,7 @@ export const projects: Project[] = [
     title: 'GGWP Weather',
     description: 'Weather app with AI-generated city facts.',
     tech: ['React', 'TypeScript', 'Weather API'],
+    year: 2025,
     githubUrl: 'https://github.com/Velubby/etl-weather',
   },
   {
@@ -42,6 +47,7 @@ export const projects: Project[] = [
     title: 'Sora',
     description: 'Discord assistant bot with slash commands and anime tracking.',
     tech: ['Go', 'Discord API', 'Firebase'],
+    year: 2026,
     githubUrl: 'https://github.com/Velubby/discord-assistant',
   },
   {
@@ -49,6 +55,7 @@ export const projects: Project[] = [
     title: 'WA Assistant',
     description: 'WhatsApp anti-delete bot with media archiving.',
     tech: ['Rust', 'WhatsApp', 'Postgres'],
+    year: 2026,
     githubUrl: 'https://github.com/Velubby/wa-assistant',
   },
 ];

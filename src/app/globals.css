@@ -127,7 +127,8 @@
   }
 
   .underline-draw:hover::after,
-  .underline-draw:focus-visible::after {
+  .underline-draw:focus-visible::after,
+  .underline-draw[aria-current]::after {
     transform: scaleX(1);
   }
 
