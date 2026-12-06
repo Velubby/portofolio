@@ -3,7 +3,7 @@ import Intro from '@/components/Intro';
 import Work from '@/components/Work';
 import Stack from '@/components/Stack';
 import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
+import FlowerField from '@/components/FlowerField';
 
 export default function Home() {
   return (
@@ -18,7 +18,7 @@ export default function Home() {
         <Stack />
         <Contact />
       </main>
-      <Footer />
+      <FlowerField />
     </>
   );
 }

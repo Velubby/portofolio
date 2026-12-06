@@ -324,6 +324,113 @@
       transition: none;
     }
   }
+
+  .flower-field {
+    --flower-stem: #6d7a61;
+    --flower-leaf: #7c886d;
+    --flower-rose: #b37766;
+    --flower-gold: #c19a4c;
+    --flower-center: #7e5c28;
+    opacity: var(--field-presence, 1);
+  }
+
+  .flower-svg {
+    display: block;
+  }
+
+  .flower-svg :where(path, ellipse, circle, line) {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .flower-svg .stem {
+    stroke: var(--flower-stem);
+    opacity: 0.8;
+  }
+
+  .flower-svg .leaf {
+    stroke: var(--flower-leaf);
+    opacity: 0.65;
+  }
+
+  .flower-field [data-kind='daisy'] .bloom,
+  .flower-field [data-kind='aster'] .bloom {
+    color: var(--flower-gold);
+  }
+
+  .flower-svg .bloom circle {
+    stroke: var(--flower-center);
+    fill: var(--flower-center);
+  }
+
+  .flower-svg .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .flower-field[data-state='armed'] .draw {
+    stroke-dashoffset: 1;
+  }
+
+  .flower-field[data-state='grown'] .draw {
+    transition: stroke-dashoffset 1.25s cubic-bezier(0.22, 1, 0.36, 1)
+      var(--draw-delay, 0ms);
+  }
+
+  .flower-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  .flower-svg .bloom {
+    color: var(--flower-rose);
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .flower-field[data-state='armed'] .bloom {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  .flower-field[data-state='grown'] .bloom {
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      opacity 500ms ease-out var(--bloom-delay, 0ms),
+      transform 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--bloom-delay, 0ms);
+  }
+
+  .flower-field[data-state='grown'] .flower-sway {
+    animation: flower-sway var(--sway-duration, 12s) ease-in-out
+      var(--sway-delay, 0s) infinite;
+    animation-play-state: paused;
+  }
+
+  .flower-field[data-state='grown'][data-inview='true'] .flower-sway {
+    animation-play-state: running;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flower-field .draw,
+    .flower-field[data-state='armed'] .draw {
+      stroke-dashoffset: 0;
+      transition: none;
+    }
+
+    .flower-field .bloom,
+    .flower-field[data-state='armed'] .bloom {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .flower-field .flower-sway,
+    .flower-field[data-state='grown'] .flower-sway {
+      animation: none;
+    }
+  }
 }
 
 @keyframes status-pulse {
@@ -334,6 +441,21 @@
 
   50% {
     opacity: 0.3;
+  }
+}
+
+@keyframes flower-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  30% {
+    transform: rotate(var(--sway-amount, 0.8deg));
+  }
+
+  70% {
+    transform: rotate(calc(var(--sway-amount, 0.8deg) * -1));
   }
 }
 
